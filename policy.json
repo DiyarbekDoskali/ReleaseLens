@@ -1,0 +1,8 @@
+{
+  "maxFailures": 0,
+  "maxFlaky": 0,
+  "maxRegressions": 0,
+  "maxRemoved": 0,
+  "maxSkipped": 0,
+  "minPassRate": 95
+}

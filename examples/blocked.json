@@ -1,0 +1,199 @@
+{
+  "currentName": "Checkout v1.5.0-rc.1",
+  "baselineName": "Checkout v1.4.0",
+  "decision": "BLOCK",
+  "summary": {
+    "total": 12,
+    "passed": 9,
+    "failed": 2,
+    "skipped": 1,
+    "flaky": 0,
+    "passRate": 81.81818181818181,
+    "regressions": 3,
+    "removed": 1,
+    "newTests": 1
+  },
+  "checks": [
+    {
+      "name": "Executed tests",
+      "actual": 11,
+      "operator": ">=",
+      "limit": 1,
+      "passed": true
+    },
+    {
+      "name": "Failed tests",
+      "actual": 2,
+      "operator": "<=",
+      "limit": 0,
+      "passed": false
+    },
+    {
+      "name": "Flaky tests",
+      "actual": 0,
+      "operator": "<=",
+      "limit": 0,
+      "passed": true
+    },
+    {
+      "name": "Regressions",
+      "actual": 3,
+      "operator": "<=",
+      "limit": 0,
+      "passed": false
+    },
+    {
+      "name": "Removed tests",
+      "actual": 1,
+      "operator": "<=",
+      "limit": 0,
+      "passed": false
+    },
+    {
+      "name": "Skipped tests",
+      "actual": 1,
+      "operator": "<=",
+      "limit": 0,
+      "passed": false
+    },
+    {
+      "name": "Clean pass rate",
+      "actual": 81.81818181818181,
+      "operator": ">=",
+      "limit": 95,
+      "passed": false
+    }
+  ],
+  "tests": [
+    {
+      "id": "PRICE-01",
+      "title": "Calculates line totals in integer cents",
+      "suite": "Pricing unit tests",
+      "project": "Checkout API",
+      "status": "passed",
+      "durationMs": 0.9094,
+      "baselineStatus": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "PRICE-02",
+      "title": "Charges shipping below the $50 boundary",
+      "suite": "Pricing unit tests",
+      "project": "Checkout API",
+      "status": "passed",
+      "durationMs": 0.1744,
+      "baselineStatus": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "PRICE-03",
+      "title": "Waives shipping at exactly $50",
+      "suite": "Pricing unit tests",
+      "project": "Checkout API",
+      "status": "failed",
+      "durationMs": 0.7882,
+      "baselineStatus": "passed",
+      "change": "regressed"
+    },
+    {
+      "id": "PRICE-04",
+      "title": "Waives shipping above $50",
+      "suite": "Pricing unit tests",
+      "project": "Checkout API",
+      "status": "passed",
+      "durationMs": 0.144,
+      "baselineStatus": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "PRICE-05",
+      "title": "Calculates shipping after applying a coupon",
+      "suite": "Pricing unit tests",
+      "project": "Checkout API",
+      "status": "passed",
+      "durationMs": 0.6705,
+      "baselineStatus": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "PRICE-06",
+      "title": "Rejects an unknown product",
+      "suite": "Pricing unit tests",
+      "project": "Checkout API",
+      "status": "passed",
+      "durationMs": 0.4214,
+      "baselineStatus": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "HTTP-01",
+      "title": "Returns a complete checkout quote",
+      "suite": "Checkout HTTP contract",
+      "project": "Checkout API",
+      "status": "passed",
+      "durationMs": 26.278,
+      "baselineStatus": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "HTTP-02",
+      "title": "Quotes zero shipping at the $50 boundary",
+      "suite": "Checkout HTTP contract",
+      "project": "Checkout API",
+      "status": "failed",
+      "durationMs": 1.2384,
+      "baselineStatus": "passed",
+      "change": "regressed"
+    },
+    {
+      "id": "HTTP-03",
+      "title": "Reports an unknown coupon as a business error",
+      "suite": "Checkout HTTP contract",
+      "project": "Checkout API",
+      "status": "skipped",
+      "durationMs": 0.1137,
+      "baselineStatus": "passed",
+      "change": "regressed"
+    },
+    {
+      "id": "HTTP-04",
+      "title": "Returns a validation message for invalid JSON",
+      "suite": "Checkout HTTP contract",
+      "project": "Checkout API",
+      "status": "passed",
+      "durationMs": 0.5516,
+      "baselineStatus": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "HTTP-06",
+      "title": "Returns 404 for an unknown route",
+      "suite": "Checkout HTTP contract",
+      "project": "Checkout API",
+      "status": "passed",
+      "durationMs": 0.4604,
+      "baselineStatus": "passed",
+      "change": "unchanged"
+    },
+    {
+      "id": "HTTP-05",
+      "title": "Rejects zero quantity in a cart line",
+      "suite": "Checkout HTTP contract",
+      "project": "Checkout API",
+      "status": "passed",
+      "durationMs": 0.6417,
+      "baselineStatus": null,
+      "change": "new"
+    }
+  ],
+  "removedTests": [
+    {
+      "id": "PRICE-07",
+      "title": "Rejects an empty cart",
+      "suite": "Pricing unit tests",
+      "project": "Checkout API",
+      "status": "passed",
+      "durationMs": 0.2013
+    }
+  ]
+}

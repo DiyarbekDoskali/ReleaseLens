@@ -1,0 +1,15 @@
+{
+  "name": "releaselens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Compare automated test runs and enforce a release quality policy.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "demo": "node demo/generate.mjs",
+    "gate": "node src/cli.mjs",
+    "test": "node --test"
+  }
+}
