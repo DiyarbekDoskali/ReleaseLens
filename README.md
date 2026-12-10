@@ -1,10 +1,21 @@
 # ReleaseLens
 
-ReleaseLens is a QA release gate that compares automated test results with a known-good run, applies configurable release criteria, and explains the decision in a standalone HTML dashboard. It accepts Playwright JSON and a small runner-neutral JSON format.
+ReleaseLens helps a QA engineer decide whether a release is ready to ship. It compares a candidate’s test results with a known-good run, checks them against the team’s release policy, and generates a searchable HTML report showing which tests changed. It accepts Playwright JSON and a small runner-neutral JSON format.
+
+The checkout demo starts with a customer buying two $25 mugs. The order qualifies for free shipping, but a change from `>=` to `>` adds a $5.99 fee. A pricing unit test catches the boundary error, and an HTTP contract test confirms that the quote returns **$55.99**. ReleaseLens blocks the candidate. After the fix, all 13 checkout tests pass and the same policy approves the release.
 
 [Sample HTML report](examples/blocked.html) · [Sample JSON decision](examples/blocked.json) · [QA case study](docs/qa-case-study.md)
 
 ![ReleaseLens dashboard showing a blocked checkout release, policy thresholds, and test evidence](examples/dashboard.png)
+
+## QA skills demonstrated
+
+| Skill | Evidence in this project |
+| --- | --- |
+| Boundary-value analysis | Test carts below, exactly at, and above $50, then check how applying a coupon affects shipping eligibility. [Pricing tests](demo/pricing.scenarios.mjs) |
+| API contract testing | Verify customer-facing totals, JSON fields, HTTP status codes, and error responses for invalid inputs. [Checkout contract tests](demo/http.scenarios.mjs) |
+| Regression analysis | Match test IDs across releases to identify newly failing, skipped, and removed checks. Track passes that required a retry separately from clean passes. [Example decision](examples/blocked.json) |
+| CI automation | Exercise both release decisions on Linux and Windows. The workflow expects the faulty candidate to block, requires the fixed candidate to pass, and saves the reports for review. [GitHub Actions workflow](.github/workflows/qa.yml) |
 
 ## Run the checkout demo
 
